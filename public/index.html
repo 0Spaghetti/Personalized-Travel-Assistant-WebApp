@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <h1>Travel Planner</h1>
+    </header>
+
+    <main>
+        <section class="content">
+            <!-- Chatbot Section -->
+            <div id="chatbot" class="chatbot">
+                <div id="chatWindow" class="chat-window"></div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Ask anything..." />
+                    <button id="sendChatButton">Send</button>
+                </div>
+                <!-- Button Container for Chat Prompts -->
+                <div id="buttonContainer" class="button-container"></div>
+                <div class="route-controls">
+                    <button id="resetRouteButton">Reset Route</button>
+                </div>
+            </div>
+
+            <!-- Google Map Section -->
+            <div id="map" class="map"></div>
+        </section>
+
+        <!-- Itinerary Section -->
+        <section id="itinerary" class="itinerary-section">
+            <!-- Itinerary content will be dynamically inserted here -->
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by Google Places API</p>
+    </footer>
+
+    <!-- Load the main script file -->
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

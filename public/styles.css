@@ -1,0 +1,503 @@
+/* General Page Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Full viewport height */
+}
+
+/* Header Styles */
+header {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* Search Section Styles */
+.search-section {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+input {
+    margin: 0 10px;
+    padding: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* Content Layout Styles with Grid for Resizable Columns */
+.content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    padding: 20px;
+    height: 500px; /* Fixed height for the content area */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Chatbot and Map Styles */
+.chatbot, .map {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: auto;
+    resize: horizontal; /* Allow resizing horizontally */
+    min-width: 100px; /* Set a minimum width for resizing */
+    height: 100%; /* Fixed height */
+}
+
+/* Specific Styles for the Chatbot */
+.chatbot {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+/* Chat Window Styles */
+.chat-window {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 400px;
+}
+
+/* Chat Input Container Styles */
+.chat-input-container {
+    display: flex;
+    padding: 10px;
+}
+
+#chatInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#sendChatButton {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#sendChatButton:hover {
+    background-color: #218838;
+}
+
+/* Specific Styles for the Map */
+.map {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+}
+
+/* Message Styles */
+.user-message {
+    align-self: flex-end;
+    background-color: #e0f7fa;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 70%;
+    text-align: right;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 70%;
+    text-align: left;
+}
+
+/* Improved Button Styling */
+button, .chat-button, #sendChatButton, #resetRouteButton {
+    padding: 10px 20px;
+    background-color: #28a745;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .chat-button:hover, #sendChatButton:hover, #resetRouteButton:hover {
+    background-color: #218838;
+}
+
+#resetRouteButton {
+    background-color: #dc3545;
+}
+
+#resetRouteButton:hover {
+    background-color: #c82333;
+}
+
+/* Improved Chatbot Button Styles */
+.chat-button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.chat-button:hover {
+    background-color: #218838;
+}
+
+/* Improved Marker Selection */
+.selected-marker {
+    background-color: #4285F4;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.selected-marker:hover {
+    background-color: #357AE8;
+}
+
+/* Custom Card Animation */
+.custom-card {
+    position: absolute;
+    top: 20px; /* Adjust this based on where you want the card */
+    left: 20px;
+    background-color: white; /* Set background color to white */
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+    z-index: 1000; /* Ensure the card is above the map */
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.custom-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px 5px 0 0;
+}
+
+.custom-card .card-body {
+    padding: 10px;
+}
+
+.custom-card .card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.custom-card .card-text {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.custom-card.visible {
+    transform: translateY(0);
+    display: block;
+}
+
+.custom-card.hidden {
+    transform: translateY(20px);
+    display: none;
+}
+
+/* Smooth Scrolling for Chat Window */
+.chat-window {
+    scroll-behavior: smooth;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Optional: Adjust card for smaller screens */
+@media (max-width: 600px) {
+    .custom-card {
+        max-width: 90%;
+    }
+
+    .custom-card img {
+        height: 150px;
+    }
+
+    .custom-card .card-title {
+        font-size: 16px;
+    }
+
+    .custom-card .card-text {
+        font-size: 12px;
+    }
+}
+
+/* Itinerary Section Styles */
+.itinerary-day {
+    margin-bottom: 20px;
+    
+}
+
+.activity-card {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.activity-photo {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.activity-details {
+    padding: 10px;
+    flex: 1;
+}
+
+.map-button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.map-button:hover {
+    background-color: #357AE8;
+}
+
+/* Route Controls Styles */
+.route-controls {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+#resetRouteButton {
+    padding: 10px 20px;
+    background-color: #dc3545; /* Bootstrap Danger Color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#resetRouteButton:hover {
+    background-color: #c82333;
+}
+/* CSS Styles */
+
+#itinerary {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.itinerary-day {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 20px;
+}
+
+.activity-card {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.activity-photo {
+    width: 150px;
+    height: auto;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details h5 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.activity-details p {
+    margin: 3px 0;
+}
+
+.custom-card {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    width: 300px;
+    z-index: 1000;
+}
+
+.custom-card.hidden {
+    display: none;
+}
+
+.custom-card.visible {
+    display: block;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .activity-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .activity-photo {
+        margin-right: 0;
+        margin-bottom: 10px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .activity-details {
+        text-align: center;
+    }
+
+    .custom-card {
+        width: 90%;
+    }
+}
+/* Weather Card Styles */
+
+.weather-container {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    min-height: 150px; /* Ensure it's visible */
+    display: block !important; /* Force display */
+    visibility: visible !important; /* Ensure visibility */
+    z-index: 9999; /* Bring it to the front */
+    position: relative; /* Ensure it's correctly positioned */
+}
+
+.weather-card {
+    margin-bottom: 15px;
+}
+
+.weather-card h2 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+}
+
+.weather-icon img {
+    width: 80px;
+    height: 80px;
+}
+
+.weather-temperature {
+    margin-left: 15px;
+}
+
+.weather-temperature .temp {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ff9800;
+}
+
+.weather-temperature p {
+    margin: 5px 0 0 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.wind-info, .humidity-info, .visibility-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.wind-info i, .humidity-info i, .visibility-info i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.visibility-bar {
+    display: flex;
+    align-items: center;
+}
+
+.visibility-bar span {
+    margin-right: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .weather-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .weather-temperature {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
